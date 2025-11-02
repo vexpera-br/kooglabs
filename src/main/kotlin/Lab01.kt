@@ -25,7 +25,7 @@ val myStrategy = strategy<String, String>("fibonacci‑reasoning") {
 }
 
 fun main() = runBlocking {
-    val apiKey = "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"
+    val apiKey = KeyStore.OpenRouter
     val executor = simpleOpenRouterExecutor(apiKey)
 
     val reasoningLog = mutableListOf<String>()

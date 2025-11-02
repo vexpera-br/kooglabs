@@ -9,7 +9,7 @@ import ai.koog.prompt.message.Message.Role
 import kotlinx.coroutines.runBlocking
 
 fun main() = runBlocking {
-    val apiKey = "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"
+    val apiKey = KeyStore.OpenRouter
 
     val executor = simpleOpenRouterExecutor(apiKey)
 
