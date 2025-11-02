@@ -9,7 +9,7 @@ import ai.koog.prompt.message.Message.Role
 import kotlinx.coroutines.runBlocking
 
 fun main() = runBlocking {
-    val apiKey = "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"
+    val apiKey = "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"
 
     val executor = simpleOpenRouterExecutor(apiKey)
 
@@ -51,7 +51,7 @@ fun main() = runBlocking {
                         }
                     }
                 },
-                model = OpenRouterModels.DeepSeekV30324,
+                model = OpenRouterModels.Claude3Haiku,
                 maxAgentIterations = 3
             ),
             installFeatures = {

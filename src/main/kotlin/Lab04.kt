@@ -1,40 +1,22 @@
-// === Lab04.kt ===
-
-import kotlinx.coroutines.runBlocking
+import agent.AgentFactory
 import memory.MemoryManager
-import memory.MemoryMessage
 
-fun main() = runBlocking {
-    val memory = MemoryManager(maxRecentMessages = 6)
+fun main() {
+    val apiKey = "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"
 
-    println("🧠 Memory Manager iniciado! Digite 'sair' para encerrar.\n")
+    val memory = MemoryManager(maxRecentMessages = 2)
 
-    while (true) {
-        print("👤 Você: ")
-        val userInput = readlnOrNull()?.trim().orEmpty()
-        if (userInput.equals("sair", ignoreCase = true)) break
+    val chat = ConversationalAgent(
+        memory = memory,
+        agentFactory = { key, mem ->
+            AgentFactory.createConversationalAgent(
+                apiKey = key,
+                memoryManager = mem,
+                maxIterations = 4
+            )
+        },
+        apiKey = apiKey
+    )
 
-        // Armazena entrada do usuário
-        memory.addMessage(MemoryMessage.User(userInput))
-
-        // Recupera contexto (aqui ainda só janela curta + resumos)
-        val context = memory.buildContext()
-
-        println("\n📜 Contexto atual:")
-        context.forEachIndexed { i, msg ->
-            println("${i + 1}. [${msg.role}] ${msg.content}")
-        }
-
-        // (placeholder para chamada ao modelo, por enquanto só ecoa)
-        val responseText = "(resposta simulada a partir do contexto atual)"
-        println("\n🤖 Assistente: $responseText\n")
-
-        // Armazena resposta
-        memory.addMessage(MemoryMessage.Assistant(responseText))
-    }
-
-    println("\n📘 Memória final armazenada:")
-    memory.getAll().forEachIndexed { i, msg ->
-        println("${i + 1}. [${msg.role}] ${msg.content}")
-    }
+    chat.start()
 }
